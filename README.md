@@ -4,6 +4,9 @@
 **Domain Roulette Track** · `clocks.works`
 
 > **"Turn Every Hour Into an AI Workforce."**
+>An autonomous system where AI agents learn,
+create tools, and perform work continuously
+throughout the day.
 
 ---
 
