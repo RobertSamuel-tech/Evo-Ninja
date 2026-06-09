@@ -1,0 +1,155 @@
+---
+title: "Evo-Ninja · clocks.works — Full System Architecture"
+---
+%%{init: {
+  "theme": "dark",
+  "themeVariables": {
+    "primaryColor":        "#0f172a",
+    "primaryTextColor":    "#f1f5f9",
+    "primaryBorderColor":  "#6366f1",
+    "lineColor":           "#475569",
+    "secondaryColor":      "#1e293b",
+    "tertiaryColor":       "#0f172a",
+    "clusterBkg":          "#1e293b",
+    "clusterBorder":       "#334155",
+    "edgeLabelBackground": "#1e293b",
+    "fontFamily":          "ui-monospace, monospace"
+  }
+}}%%
+
+flowchart TD
+
+%% ════════════════════════════════════════════════════════════════════════
+%%  LAYER 0 · TRIGGER
+%%  Time is not displayed — time is deployed.
+%% ════════════════════════════════════════════════════════════════════════
+
+    USER(["👤  User\nSubmits Goal"])
+    CLOCK{{"⏰  clocks.works\n─────────────\nClock Scheduler\nhourly cadence"}}
+    QUEUE["📥  Goal Queue\n─────────────\nPrioritized\ntask backlog"]
+
+    USER  -- "define goal"   --> QUEUE
+    CLOCK -- "⚡ hourly fire" --> QUEUE
+
+%% ════════════════════════════════════════════════════════════════════════
+%%  LAYER 1 · ORCHESTRATION
+%%  The autonomous 4-step execution loop.
+%% ════════════════════════════════════════════════════════════════════════
+
+    subgraph ORCH ["🧠  AGENT ORCHESTRATOR — Autonomous 4-Step Loop"]
+        direction LR
+        P["① PREDICT\n─────────────\nLLM reasons over\nstate to forecast\nbest next action"]
+        S["② SELECT\n─────────────\nChoose best-fit\nagent persona\nfor this step"]
+        CTX["③ CONTEXTUALIZE\n─────────────\nPrune chat history\nto most relevant\ntokens only"]
+        EX["④ EVALUATE\n─────────────\nDetermine &\nexecute agent\nfunction call"]
+        P --> S --> CTX --> EX
+    end
+
+    QUEUE -- "dequeue task" --> P
+
+%% ════════════════════════════════════════════════════════════════════════
+%%  LAYER 2 · AGENT WORKFORCE
+%%  Four specialized personas. One workforce. Zero idle hours.
+%% ════════════════════════════════════════════════════════════════════════
+
+    subgraph AGENTS ["⚡  AUTONOMOUS AGENT WORKFORCE"]
+        direction LR
+        A1["📝 Synthesizer\n────────────────\nReads & analyzes\ntext files\nGenerates reports\n& summaries"]
+        A2["#️⃣  CSV Analyst\n────────────────\nParses CSV data\nExtracts key figures\nCalculates amounts\nDerives insights"]
+        A3["🌐  Researcher\n────────────────\nSearches the web\nComprehends sources\nFinds & reports\ninformation"]
+        A4["💻  Developer\n────────────────\nArchitects software\nWrites Python\nBuilds pipelines\n& scripts"]
+    end
+
+    S -. "persona route" .-> A1
+    S -. "persona route" .-> A2
+    S -. "persona route" .-> A3
+    S -. "persona route" .-> A4
+
+%% ════════════════════════════════════════════════════════════════════════
+%%  LAYER 3 · SKILL ENGINE
+%%  Every new task potentially expands the library forever.
+%%  The system gets smarter with every hour it runs.
+%% ════════════════════════════════════════════════════════════════════════
+
+    subgraph SKILL ["🔧  SELF-EXPANDING SKILL ENGINE"]
+        direction TB
+        DISC{"Skill\nExists?"}
+        LIB[("📚  Script Library\n────────────────────\nPersistent growing\nasset — never shrinks\n────────────────────\nRun  1 →   n scripts\nRun  N → n+Δ scripts")]
+        GEN["✍️  Script Generation\n────────────────────\nDeveloper agent writes\nnew capability from\nscratch on demand"]
+
+        DISC -- "✅  cache hit" --> LIB
+        DISC -- "❌  gap detected" --> GEN
+        GEN  -- "persists permanently" --> LIB
+    end
+
+    EX            -- "skill lookup"         --> DISC
+    A1 & A2 & A3 & A4 -- "request capability"    --> DISC
+
+%% ════════════════════════════════════════════════════════════════════════
+%%  LAYER 4 · LOCAL RUNTIME
+%%  Sandboxed. Local-first. Nothing leaves without permission.
+%% ════════════════════════════════════════════════════════════════════════
+
+    subgraph RUNTIME ["🖥️  LOCAL RUNTIME · Sandboxed Execution Boundary"]
+        direction LR
+        SESS["📁  Session Workspace\n./sessions/‹name›/\n──────────────────\nAll reads & writes\nscoped to this dir\nAgent cannot escape"]
+        LOG["🔍  Debug Logs\n./.evo/debug.log\n──────────────────\nRaw agent trace\nFunction call audit\nFull tool history"]
+        TRANS["📄  chat.md\n──────────────────\nMarkdown transcript\nof complete run\nHuman-readable log"]
+        SESS --> LOG
+        SESS --> TRANS
+    end
+
+    LIB -- "load &\nexecute script" --> SESS
+
+%% ════════════════════════════════════════════════════════════════════════
+%%  LAYER 5 · GOAL GATE + LOOP-BACK
+%%  The loop runs until the work is actually done.
+%% ════════════════════════════════════════════════════════════════════════
+
+    GCHECK{"Goal\nAchieved?"}
+
+    SESS   -- "result\nobservation" --> GCHECK
+    GCHECK -- "❌ not yet\n── iterate ──" --> P
+    GCHECK -- "✅ complete"              --> DASH
+
+%% ════════════════════════════════════════════════════════════════════════
+%%  LAYER 6 · OUTPUT
+%% ════════════════════════════════════════════════════════════════════════
+
+    DASH["📊  Results Dashboard\n────────────────────\nCompleted deliverable\nFull audit trail\nPerformance metrics\nScript library delta"]
+    DONE(["✅  Autonomous\nWork Complete"])
+
+    DASH --> DONE
+
+%% ════════════════════════════════════════════════════════════════════════
+%%  COMPOUNDING VALUE ANNOTATION
+%%  The arrow the judges should notice.
+%% ════════════════════════════════════════════════════════════════════════
+
+    LIB -. "📈 library grows\neach run\n(compounding moat)" .-> LIB
+
+%% ════════════════════════════════════════════════════════════════════════
+%%  STYLES
+%% ════════════════════════════════════════════════════════════════════════
+
+    classDef trigger  fill:#1e1b4b,stroke:#818cf8,stroke-width:2px,color:#f1f5f9
+    classDef clock    fill:#0f172a,stroke:#a78bfa,stroke-width:3px,color:#f1f5f9
+    classDef queue    fill:#1e293b,stroke:#94a3b8,stroke-width:1px,color:#f1f5f9
+    classDef orch     fill:#0c2340,stroke:#38bdf8,stroke-width:2px,color:#f1f5f9
+    classDef agent    fill:#052e16,stroke:#4ade80,stroke-width:1px,color:#f1f5f9
+    classDef skillbox fill:#431407,stroke:#fb923c,stroke-width:2px,color:#f1f5f9
+    classDef library  fill:#3b0f0f,stroke:#f87171,stroke-width:2px,color:#f1f5f9
+    classDef runtime  fill:#0f0f2e,stroke:#6366f1,stroke-width:2px,color:#f1f5f9
+    classDef gate     fill:#2d1b4e,stroke:#c084fc,stroke-width:2px,color:#f1f5f9
+    classDef output   fill:#042f2e,stroke:#2dd4bf,stroke-width:2px,color:#f1f5f9
+
+    class USER         trigger
+    class CLOCK        clock
+    class QUEUE        queue
+    class P,S,CTX,EX   orch
+    class A1,A2,A3,A4  agent
+    class DISC,GEN     skillbox
+    class LIB          library
+    class SESS,LOG,TRANS runtime
+    class GCHECK       gate
+    class DASH,DONE    output
