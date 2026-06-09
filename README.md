@@ -194,7 +194,7 @@ The Domain Roulette challenge asks teams to build a compelling product concept a
 
 The domain forced a reframing: instead of asking *"what does an AI agent do?"*, the question became *"what does a clock do?"* A clock triggers things. It marks the passage of time as meaningful intervals. That insight unlocked the core architecture: **the clock is the scheduler, and the scheduler drives an AI workforce**.
 
-### Judging Criteria
+### Criteria
 
 | Criterion | How Evo-Ninja delivers |
 |---|---|
